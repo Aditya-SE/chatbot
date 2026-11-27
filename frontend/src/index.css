@@ -1,0 +1,123 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Global CSS Variables & Reset — Black & Grey Monochrome Theme
+   frontend/src/index.css
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Dark Theme (Default) ──────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg-page           : #0a0a0a;
+  --bg-sidebar        : #111111;
+  --bg-surface        : #161616;
+  --bg-elevated       : #1b1b1b;
+  --bg-hover          : #222222;
+  --bg-active         : #262626;
+
+  --bubble-bot        : #1e1e1e;
+  --bubble-bot-fg     : #eaeaea;
+  --bubble-user       : #2e2e2e;
+  --bubble-user-fg    : #eaeaea;
+
+  --border            : #2a2a2a;
+  --border-strong     : #3a3a3a;
+
+  --text-primary      : #eaeaea;
+  --text-secondary    : #9a9a9a;
+  --text-muted        : #6e6e6e;
+
+  --send-bg           : #d4d4d4;
+  --send-bg-hover     : #ffffff;
+  --send-fg           : #0a0a0a;
+  --send-disabled-bg  : #262626;
+  --send-disabled-fg  : #5a5a5a;
+
+  --code-bg           : #141414;
+  --code-fg           : #d4d4d4;
+
+  --error-bg          : #1c1414;
+  --error-border      : #3f2626;
+  --error-fg          : #e5a3a3;
+
+  --radius-sm         : 8px;
+  --radius-md         : 14px;
+  --radius-lg         : 20px;
+  --radius-pill       : 26px;
+  --radius-full       : 9999px;
+
+  --sidebar-w         : 268px;
+  --header-h          : 56px;
+  --transition        : 0.2s ease;
+
+  font-family         : 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size           : 15px;
+  line-height         : 1.6;
+  color-scheme        : dark;
+}
+
+/* ── Light Theme ───────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-page           : #ffffff;
+  --bg-sidebar        : #f4f4f4;
+  --bg-surface        : #fafafa;
+  --bg-elevated       : #f2f2f2;
+  --bg-hover          : #e8e8e8;
+  --bg-active         : #e0e0e0;
+
+  --bubble-bot        : #f0f0f0;
+  --bubble-bot-fg     : #141414;
+  --bubble-user       : #e2e2e2;
+  --bubble-user-fg    : #141414;
+
+  --border            : #e0e0e0;
+  --border-strong     : #cccccc;
+
+  --text-primary      : #141414;
+  --text-secondary    : #666666;
+  --text-muted        : #8c8c8c;
+
+  --send-bg           : #262626;
+  --send-bg-hover     : #0a0a0a;
+  --send-fg           : #ffffff;
+  --send-disabled-bg  : #e0e0e0;
+  --send-disabled-fg  : #9a9a9a;
+
+  --code-bg           : #e9e9e9;
+  --code-fg           : #222222;
+
+  --error-bg          : #f7efef;
+  --error-border      : #dec5c5;
+  --error-fg          : #7a2e2e;
+
+  color-scheme        : light;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root      { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bg-page);
+  color     : var(--text-primary);
+  transition: background var(--transition), color var(--transition);
+}
+
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+input, textarea, select { font: inherit; color: inherit; }
+a { color: var(--text-primary); text-decoration: underline; }
+
+.sr-only {
+  position: absolute;
+  width   : 1px;
+  height  : 1px;
+  padding : 0;
+  margin  : -1px;
+  overflow: hidden;
+  clip    : rect(0, 0, 0, 0);
+  border  : 0;
+}
+
+/* ── Minimal Scrollbars ────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
