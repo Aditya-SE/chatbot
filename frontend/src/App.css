@@ -386,17 +386,6 @@
   transform: translateY(-16px);
 }
 
-.welcome-heading-row {
-  display    : flex;
-  align-items: center;
-  gap        : 12px;
-}
-
-.welcome-icon {
-  color      : var(--text-secondary);
-  flex-shrink: 0;
-}
-
 .welcome-title {
   font-family   : Georgia, 'Times New Roman', Times, serif;
   font-size     : 44px;
@@ -404,6 +393,7 @@
   letter-spacing: -0.01em;
   color         : var(--text-primary);
   line-height   : 1.15;
+  text-align    : center;
 }
 
 @keyframes welcomeFadeIn {

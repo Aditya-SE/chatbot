@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!-- Outer A + crossbar + inner cutout (evenodd) -->
+  <path fill="#111111" fill-rule="evenodd" d="M112 283L354 143V881L287 842V529L179 591V780L112 741V283ZM179 322V513L287 450V260L179 322Z" />
+  <!-- Middle D with top-left diagonal gap -->
+  <path fill="#111111" d="M391 122L512 52L634 122V902L512 972L391 902V242L458 203V863L512 895L566 863V160L512 129L391 199V122Z" />
+  <!-- Right E -->
+  <path fill="#111111" d="M671 143L912 282V401H845V321L738 259V485H845V552H738V764L845 702V636H912V741L671 881V143Z" />
+</svg>

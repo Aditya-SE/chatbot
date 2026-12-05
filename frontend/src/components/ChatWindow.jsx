@@ -186,23 +186,7 @@ function ChatWindow({ chat, language, onUpdateChat }) {
         className={`welcome-overlay ${isEmpty ? 'welcome-visible' : 'welcome-hidden'}`}
         aria-hidden={!isEmpty}
       >
-        <div className="welcome-heading-row">
-          <svg
-            className="welcome-icon"
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
-          </svg>
-          <h1 className="welcome-title">{WELCOME_TEXT}</h1>
-        </div>
+        <h1 className="welcome-title">{WELCOME_TEXT}</h1>
       </div>
 
       {/* Messages list */}
