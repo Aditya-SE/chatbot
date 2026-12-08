@@ -15,6 +15,8 @@ import express from "express";
 import cors from "cors";
 import { rateLimit } from "express-rate-limit";
 import "dotenv/config";
+import path from "path";
+import { fileURLToPath } from "url";
 import { OpenRouter } from "@openrouter/sdk";
 import { getSystemPrompt } from "./data/myInfo.js";
 
@@ -235,6 +237,19 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
     res.write("data: [DONE]\n\n");
     res.end();
   }
+});
+
+// ─── Serve Built Frontend (Production) ───────────────────────────────────────
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const frontendDistPath = path.resolve(__dirname, "../frontend/dist");
+
+app.use(express.static(frontendDistPath));
+
+app.get(/^(?!\/api).*/, (req, res, next) => {
+  res.sendFile(path.join(frontendDistPath, "index.html"), (err) => {
+    if (err) next();
+  });
 });
 
 // ─── 404 Handler ──────────────────────────────────────────────────────────────
