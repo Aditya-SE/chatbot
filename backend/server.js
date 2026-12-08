@@ -184,21 +184,51 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
   // ── 5. Stream from OpenRouter ────────────────────────────────────────────
   try {
     const openrouter = new OpenRouter({ apiKey: API_KEY });
+    const candidateModels = [
+      MODEL,
+      ...(MODEL !== "openrouter/free" ? ["openrouter/free"] : []),
+    ];
 
-    const chatRequest = {
-      model: MODEL,
-      messages: fullMessages,
-      stream: true,
-    };
+    let streamedAny = false;
+    let lastError = null;
 
-    const stream = await openrouter.chat.send({ chatRequest });
+    for (let i = 0; i < candidateModels.length; i++) {
+      const candidateModel = candidateModels[i];
+      try {
+        const stream = await openrouter.chat.send({
+          chatRequest: {
+            model: candidateModel,
+            messages: fullMessages,
+            stream: true,
+          },
+        });
 
-    // Forward each chunk to the frontend as it arrives (word-by-word streaming)
-    for await (const chunk of stream) {
-      const content = chunk.choices?.[0]?.delta?.content;
-      if (content) {
-        send({ content });
+        // Forward each chunk to the frontend as it arrives (word-by-word streaming)
+        for await (const chunk of stream) {
+          const content = chunk.choices?.[0]?.delta?.content;
+          if (content) {
+            streamedAny = true;
+            send({ content });
+          }
+        }
+
+        if (streamedAny) break;
+      } catch (err) {
+        lastError = err;
+        console.warn(
+          `[OpenRouter Attempt] ${candidateModel} failed:`,
+          err?.status,
+          err?.message
+        );
+        const isLast = i === candidateModels.length - 1;
+        if (err?.status === 401 || streamedAny || isLast) {
+          throw err;
+        }
       }
+    }
+
+    if (!streamedAny && lastError) {
+      throw lastError;
     }
 
     // Signal that the stream is complete
