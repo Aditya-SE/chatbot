@@ -52,9 +52,28 @@ const app = express();
  * CORS — allow the Vite frontend on port 5173 to call this server.
  * The API key is NEVER sent to the frontend; it stays here on the server.
  */
+const ALLOWED_ORIGINS = new Set(
+  [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    ...(process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(",") : []),
+  ]
+    .map((o) => o.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+);
+
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        ALLOWED_ORIGINS.has(origin) ||
+        origin.endsWith(".onrender.com")
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     methods: ["GET", "POST"],
     allowedHeaders: ["Content-Type"],
   })

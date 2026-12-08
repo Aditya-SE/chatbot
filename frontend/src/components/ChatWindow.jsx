@@ -44,7 +44,8 @@ function ChatWindow({ chat, language, onUpdateChat }) {
   };
 
   async function* readSSEStream(messages) {
-    const response = await fetch('/api/chat', {
+    const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+    const response = await fetch(`${apiBase}/api/chat`, {
       method : 'POST',
       headers: { 'Content-Type': 'application/json' },
       body   : JSON.stringify({ messages, language }),
