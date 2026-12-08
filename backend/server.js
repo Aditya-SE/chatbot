@@ -47,6 +47,7 @@ console.log("─".repeat(50) + "\n");
 
 // ─── Express App ─────────────────────────────────────────────────────────────
 const app = express();
+app.set("trust proxy", 1);
 
 /**
  * CORS — allow the Vite frontend on port 5173 to call this server.
@@ -189,14 +190,6 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
       messages: fullMessages,
       stream: true,
     };
-
-    // Pin Google AI Studio only when using a Google model
-    if (MODEL.startsWith("google/")) {
-      chatRequest.provider = {
-        only: ["google-ai-studio"], // use Google AI Studio only
-        allow_fallbacks: false, // fail fast if unavailable
-      };
-    }
 
     const stream = await openrouter.chat.send({ chatRequest });
 
